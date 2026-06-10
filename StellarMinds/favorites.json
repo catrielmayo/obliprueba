@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "name": "CUAltaPrestamo.cs",
+      "path": "LogicaAplicacion\\CasosUsoPrestamo\\CUAltaPrestamo.cs"
+    },
+    {
+      "name": "PrestamoController.cs",
+      "path": "Web\\Controllers\\PrestamoController.cs"
+    }
+  ]
+}

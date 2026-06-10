@@ -1,0 +1,31 @@
+﻿@model IEnumerable<DTOs.DTOsPrestamo.DTOListadoPrestamo>
+
+@{
+    ViewData["Title"] = "Mis préstamos";
+}
+
+<h1>Mis préstamos</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger">@ViewBag.Mensaje</div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Fecha inicio</th>
+            <th>Fecha fin</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var prestamo in Model)
+        {
+            <tr>
+                <td>@prestamo.Id</td>
+                <td>@prestamo.FechaInicio</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,38 @@
+﻿@model DTOs.DTOsPrestamo.DTOAltaPrestamo
+
+<h1>Alta de Préstamo</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger">@ViewBag.Mensaje</div>
+}
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label class="form-label">Socio</label>
+        <select asp-for="UsuarioId" class="form-control">
+            <option value="">-- Seleccioná un socio --</option>
+            @foreach (var u in Model.Usuarios)
+            {
+                <option value="@u.Id">(@u.NombreUser)</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Equipos</label>
+        @foreach (var equipo in Model.Equipos)
+        {
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="EquiposId" value="@equipo.Id" id="equipo_@equipo.Id" />
+                <label class="form-check-label" for="equipo_@equipo.Id">
+                    @equipo.Marca - @equipo.Modelo - @equipo.Tipo
+                </label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrar préstamo</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

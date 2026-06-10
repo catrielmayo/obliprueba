@@ -1,0 +1,57 @@
+﻿@model IEnumerable<DTOs.DTOsEquipo.DTOListadoEquipo>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Listado de equipos</h1>
+
+<p>
+    <a asp-action="CreateTelescopio">Crear un telescopio</a>
+    <a asp-action="CreateMontura">Crear una montura</a>
+    <a asp-action="CreateCamara">Crear una cámara</a>
+    <a asp-action="CreateOcular">Crear un ocular</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Marca)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Modelo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Tipo)
+            </th>
+            
+            <th> </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Marca)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Modelo)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Tipo)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.Id }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.Id })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

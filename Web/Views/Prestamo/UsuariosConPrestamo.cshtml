@@ -1,0 +1,36 @@
+﻿@model IEnumerable<DTOs.DTOsUsuario.DTOUsuarioLogueado>
+
+@{
+    ViewData["Title"] = "Usuarios con préstamos activos";
+}
+
+<h1>Usuarios con préstamos activos</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger">@ViewBag.Mensaje</div>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+         
+            <th>Usuario</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var usuario in Model)
+        {
+            <tr>
+               
+                <td>@usuario.NombreUser</td>
+                <td>
+                    <a asp-action="PrestamosDeUsuario" asp-route-id="@usuario.Id" class="btn btn-sm btn-primary">
+                        Ver préstamos
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
